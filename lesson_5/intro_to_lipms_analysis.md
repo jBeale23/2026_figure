@@ -20,3 +20,25 @@ Given the lack of clear genetic or protein abundance markers for these disorders
 2. See [this paper from Tarbox et. al.](https://www.science.org/doi/10.1126/sciadv.adt3778) for further reading on proteostasis loss with age, and [this paper from Nissley et. al.](https://pubmed.ncbi.nlm.nih.gov/35654797/) for further reading on the proteostasis network.
 
 ---
+### What is LiP-MS?
+Limited Proteolysis Mass Spectrometry (LiP-MS) is a structural proteomics technique which encodes information about the structure of proteins using short treatments with a sequence agnostic protease. This allows for proteome-wide assessment of structural changes between conditions.
+
+
+#### How Does it Work?
+Proteinase K (PK), a sequence agnostic protease, cuts proteins at any surface accessible region. The resulting fragments from this digestion are then digested again with Trypsin, a K/R specific protease, and then run via mass spectrometry.
+
+
+Because of PK's lack of specificity and the subsequent digestion by Trypsin, any fragments which were cut by PK will have one termini which is a K or R, and one which is any other amino acid. As the only determinant of where PK cuts is surface accessibility, changes in protein structure, binding interactions, and surface modifications which are associated with a given condition will result in different abundances of these "Half-Tryptic" peptides. By determining if there have been significant changes in the abundance of these between conditions which have been treated with PK -- in the same way as we determined if there were abundance changes for standard mass spectrometry -- we can find instances where a structural alteration occurred in a protein.
+
+
+#### What Does it Tell Us?
+At a baseline, all LiP-MS tells us is that there was a change in surface accessibility in a protein, but from there we can ask further questions, such as:
+- What pathways is the altered protein involved in?
+- Where in the structure of the protein do we detect the change, and what does that tell us about what may be happening?
+  - E.G. What does it mean if an alteration is occurring at the active site of an enzyme?
+- What happens if we intentionally alter that protein in a model system? Do we reproduce the effects of the disorder we were studying?
+
+
+For further reading on LiP-MS, see the original paper on it from the [Picotti Lab](https://www.nature.com/articles/nbt.2999).
+
+---
