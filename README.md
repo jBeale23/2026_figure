@@ -14,3 +14,6 @@ This repository hosts the lesson notes and exercises for the 2026 Fried Lab FIGU
 
 
 [Lesson 4: Novel Methods of Mass Spectrometry Analysis](lesson_4/novel_methods_in_mass_spectrometry_analysis.md)
+
+
+[Lesson 5: An Introduction to LiP-MS Analysis](lesson_5/intro_to_lipms_analysis.md)
