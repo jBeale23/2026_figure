@@ -42,3 +42,14 @@ At a baseline, all LiP-MS tells us is that there was a change in surface accessi
 For further reading on LiP-MS, see the original paper on it from the [Picotti Lab](https://www.nature.com/articles/nbt.2999).
 
 ---
+### How Do We Analyze It?
+Currently in the Fried lab, we typically analyze LiP-MS data using two pieces of software [FragPipe](https://github.com/Nesvilab/FragPipe) and [FLiPPR](https://pmc.ncbi.nlm.nih.gov/articles/PMC11590172/). FragPipe handles the process of searching through mass spectrometer outputs to identify what peptides are present in a given sample, while FLiPPR handles the downstream data analysis, largely using techniques which we discussed in lesson 2.
+
+
+As FragPipe is quite computationally demanding, we'll work with data which has already been processed by it, and then load said data directly into FLiPPR.
+
+
+1. To get started, open the `basic_flippr_study.ipynb` file in the `lesson_5` subdirectory of your local repository using Visual Studio Code.
+2. Follow the instructions provided in the notebook until you reach the "Challenges" section, and then return here.
+
+---
