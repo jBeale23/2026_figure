@@ -148,7 +148,7 @@ Now let's actually run the script.
  - Giving your scripts a descriptive name is really important, as it makes it easier on you to figure out what it does at a later point in time.
  - You could also get fancy and use `awk` to extract the code from this Markdown file directly into a script like this:
     ```bash
-        awk '/```python/{flag=1; next} /```/{flag=0} flag' intro_to_python_and_bash.md > protein_counter.py
+        awk '/```python/{flag=1; next} /```/{flag=0} flag' intro_to_python_and_bash.md > protein_counter.py && chmod +x protein_counter.py
     ```
 2. In your terminal, run `chmod +x protein_counter.py`.
  - This makes the file executable, so that we can invoke it directly as though it were a command. As an alternative, you can just invoke it through the Python interpreter like this: `python ./protein_counter.py`, but this is more convenient, particularly when you're chaining together many small scripts into a larger one.
@@ -156,3 +156,7 @@ Now let's actually run the script.
 3. Finally, run the script with `./protein_counter.py`. Open up the output file in Excel or any equivalent, what protein showed up the most often? **BONUS CHALLENGE:** Write a Bash command that can tell you the same information. _HINT: Try taking a look at the manual page for sort by using `man sort`._
 
 ---
+## Challenges
+These are extra activities which shouldn't take you all that long, but will help reinforce some of the things we've practiced today. We'll discuss them during our next lesson, so don't worry if you aren't able to figure something out.
+1. Using either Python or Bash, write a script to find the highest ion intensity in the `lesson_5/LIP/report.pr_matrix.tsv` file and print that value to your terminal.
+2. Commit the script you've made to GitHub.
