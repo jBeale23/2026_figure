@@ -146,9 +146,9 @@ Finally, we write out the protein accession codes and counts as Tab separated va
 Now let's actually run the script.
 1. Copy the text in the code block above into a file called `protein_counter.py`. The `.py` extension is conventional for Python scripts, but not strictly necessary. `.sh` is the equivalent for scripts written in Bash.
  - Giving your scripts a descriptive name is really important, as it makes it easier on you to figure out what it does at a later point in time.
- - You could also get fancy and use `awk` to extract the code from this Markdown file directly into a script like this:
+ - You could also get fancy and use `awk` to extract the code from this Markdown file and run it directly like this:
     ```bash
-        awk '/```python/{flag=1; next} /```/{flag=0} flag' intro_to_python_and_bash.md > protein_counter.py && chmod +x protein_counter.py
+        python < <(awk '/```python/{flag=1; next} /```/{flag=0} flag' intro_to_python_and_bash.md)
     ```
 2. In your terminal, run `chmod +x protein_counter.py`.
  - This makes the file executable, so that we can invoke it directly as though it were a command. As an alternative, you can just invoke it through the Python interpreter like this: `python ./protein_counter.py`, but this is more convenient, particularly when you're chaining together many small scripts into a larger one.
