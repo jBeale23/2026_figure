@@ -81,3 +81,78 @@ While that's all well and good, we also want to be able to do meaningful work. T
 While that covers the absolute basics of getting around a terminal and working with files, Bash is a fully featured programming language, and can be used to program entirely on its own. If you'd like to learn more, I highly recommend [Dave Eddy's Complete Bash Scripting Course](https://course.ysap.sh/) as a resource, since it's a freely available series of Youtube lectures covering Bash and all of the wonderful things you can do with it.
 
 ---
+### The Basics of Python Scripting
+Before even beginning with Python, I want to discuss when it's worth actually using it. Sometimes for a simple enough question like, how many unique values are there in a particular column of a tsv or csv, you can probably get a quick enough answer by stringing together a few commands in Bash (`cut -f "some number" -d "\t" | sort -u | wc -l`). That works perfectly well for one-off questions and is great for getting quick insights into a dataset. However when you want to have a reproducible workflow that you're likely to use more than once, it's a good idea to instead write out a script. A script doesn't need to be anything fancy, but it serves as documentation of what you did and how you get a result, both of which are critical in science, and it means that if you want to do something again, you've already got the code necessary to do it at hand.
+
+Below, I've embedded a short script which opens a file, processes the information in it, and then outputs that information to a new file. We'll break down line by line how it works, and then run it on our data from last week.
+
+```python
+#!/usr/bin/env python
+"""Finds the frequency of each protein in a DIA-NN ion output file."""
+
+from collections import Counter
+from pathlib import Path
+
+with Path("../lesson_5/LIP/dia-quant-output/report.pr_matrix.tsv").open("r") as file:
+    protein_column = file.readline().split("\t").index("Protein.Group")
+    proteins_detected = []
+    for line_number, line in enumerate(file):
+        fields = line.rstrip().split("\t")
+        assert len(fields) > protein_column, "ERROR: Attempted to retrieve invalid field: {protein_column} at line: {line_number}"
+        proteins_detected.append(fields[protein_column])
+
+with Path("protein_counts.tsv").open("w") as file:
+    counts = Counter(proteins_detected)
+    file.writelines(f"{protein}\t{count}\n" for protein, count in counts.items())
+```
+
+
+The very first line is what's called a [shebang](https://en.wikipedia.org/wiki/Shebang_%28Unix%29). It's effectively a command that tells the computer how to run a particular file when we try to execute it. In this case as it's a python script, we're telling the computer to find our available python interpreter and then use it to run the commands we're providing.
+
+
+
+Next, we have a "docstring" present in a set of triple quotes. This is just a short summary of what the script does. The computer doesn't need this, but it makes your life a lot easier when you come back to this script six months down the road and want to quickly figure out if it does the thing you're looking for a way to do right now.
+
+
+The next two lines are importing some functions from the Python standard library. `Counter` is a useful tool that lets us count how often something appears in a list or other group, and `Path` gives us a way of handling file system paths, opening files, etc.
+
+
+Next, we're opening the `report.pr_matrix.tsv` file from lesson 5. The "with" block that we're using here ensures that whenever we're finished working with the file, it closes properly so that other programs can access it later.
+
+
+Once we've got our file open, we first parse its header to find the column with the data we're interested in. In this case, we know that the column's name is "Protein.Group". Since we're only working with a single file with a well defined format here, we could choose to "hardcode" this value as just an integer index. Doing things this way however make it less likely that changing the file we're working with to one produced by a different version of DIA-NN would break our script.
+
+
+Subsequently, we create an empty list to hold all of the different proteins present in the file. We'll then append items into this list as we iterate through the file.
+
+
+The for loop works as follows:
+    For each line in the file (meaning we iterate through the data file one row at a time), do the following:
+        1. Create a list variable called `fields` that contains the contents of the row as strings of characters after removing the new line character and splitting the line at any Tabs.
+        2. Assert that the column we're trying to retrieve is actually within the bounds of the data we have. If this fails, print out an informative error message to the user so they know where something went wrong with the file.
+        3. Append the protein from that row into our list of detected proteins.
+        4. Proceed to the next line unless there aren't any more to process, in which case we exit the "with" block and close the file.
+
+
+Next, we open `protein_counts.txt` to write out our output. Notice how the `.open()` call here is made with `"w"` as its argument. This tells Python that we want to write this file, and that if it already exists we should overwrite it. **BONUS CHALLENGE:** Edit the code block so that it never overwrites the output file. _HINT: Try using an `if` statement to check if the file already exists._
+
+
+We then use the `Counter` import from earlier to quickly count up how many times each protein appears in our dataset.
+
+
+Finally, we write out the protein accession codes and counts as Tab separated values to our output file. **BONUS CHALLENGE:** Edit the code block above so that it includes a header describing each column, separates the values with commas instead, and so that the output file's extension is `.csv`.
+
+
+Now let's actually run the script.
+1. Copy the text in the code block above into a file called `protein_counter.py`. The `.py` extension is conventional for Python scripts, but not strictly necessary. `.sh` is the equivalent for scripts written in Bash.
+ - Giving your scripts a descriptive name is really important, as it makes it easier on you to figure out what it does at a later point in time.
+ - You could also get fancy and use `awk` to extract the code from this Markdown file directly into a script like this:
+    ```bash
+        awk '/```python/{flag=1; next} /```/{flag=0} flag' intro_to_python_and_bash.md > protein_counter.py
+    ```
+2. In your terminal, run `chmod +x protein_counter.py`.
+ - This makes the file executable, so that we can invoke it directly as though it were a command. As an alternative, you can just invoke it through the Python interpreter like this: `python ./protein_counter.py`, but this is more convenient, particularly when you're chaining together many small scripts into a larger one.
+ - For further reading on file permissions, see [here](https://www.geeksforgeeks.org/linux-unix/set-file-permissions-linux/).
+3. Finally, run the script with `./protein_counter.py`. Open up the output file in Excel or any equivalent, what protein showed up the most often? **BONUS CHALLENGE:** Write a Bash command that can tell you the same information. _HINT: Try taking a look at the manual page for sort by using `man sort`._
+
+---
