@@ -36,9 +36,48 @@ Starting with language, languages largely fall into two camps, each of which hav
 2. Compiled Languages
  - This is stuff like C, C++, and Rust.
  - Generally, these languages run many, many times faster than their interpreted contemporaries, but they're typically harder to work with. They're best used for performance sensitive tasks, and once you're familiar enough with the language, they're perfectly usable for general use too. The challenge is just that reaching the necessary point of comfort with them typically takes longer than interpreted languages.
- - Beyond this point -- and the occassional mention of when something "under the hood" is written in one of these -- we won't be discussing these further.
+ - Beyond this point -- and the occasional mention of when something "under the hood" is written in one of these -- we won't be discussing these further.
 
 
  Once you've chosen your language, the next step is to familiarize yourself with how it handles acquiring data, storing it in a variable, applying some kind of transformation to that data, and then returning it to you. The following exercises will focus on how Bash and Python handle this, using Bash as an "interactive" language, and Python as a "scripting" language.
  - The distinction here between interactive and scripting is effectively just down to what you're using a language for. Interactive language use generally means you're using it to navigate through files, perform some high level management or visualization of them, etc. Scripting covers most everything else. You absolutely can use both Bash and Python for either purpose, but these are their more typical roles.
- ---
+
+---
+### Using Bash Interactively
+The first step of using Bash interactively is to open your terminal. As soon as you have, congratulations, you're doing it! All that it means to use Bash interactively is that you're using its REPL functionality.
+- REPL (Read, Eval, Print, Loop) is a general term for any time where you provide some input to a language (Read), it interprets that input as a command and arguments and runs it (Eval), it provides any output from that command (Print), and it returns to a state where it's ready to accept more input (Loop).
+- In this discussion, the following terminology is used:
+  1. Directory: To refer to a place on your filesystem containing files, as displayed in a terminal.
+  2. Folder: The same thing as a directory, but used when talking about a graphical interface
+  3. Current Working Directory: The place you're currently interacting with in your terminal.
+  4. Relative Path: A string indicating a location on your filesystem, giving directions on how to reach it from your Current Working Directory.
+  5. Absolute Path: A string indicating a location on your filesystem, giving directions on how to reach it from the root (top level) of your filesystem.
+  6. Command: The name of a program which we want to invoke.
+  7. Argument: A parameter of some kind which we are passing to a command for it to act on.
+  8. Flag: A parameter passed to a command which alters its behavior.
+
+
+While that's all well and good, we also want to be able to do meaningful work. To get started, we'll review a couple things we mentioned back in lessons 0 and 1, and then go over some more tools for navigating and interacting with files.
+1. First, you can inspect what files are present where you're at with `ls`. This lists out all of the files and directories present in your current working directory.
+ - Adding the `-lah` flags to `ls` can give you more information about files, such as what type of file they are, what permissions are set on them (more on this later), and how large they are.
+ - You can find additional information on `ls` by typing `man ls`. This opens up a manual page that documents every possible option for it, as well as what they do. This is also available for most other commands; and the ones that it isn't available for usually have a `--help` flag you can use to get similar information.
+2. But how do we determine where our current working directory actually is? To do that you can use `pwd`. This will list out the "absolute path" where you're currently at in your terminal. Depending on what's configured in your `.bashrc` file, your terminal prompt might also display this information.
+ - If you want to read more about customizing your prompt, [this article on the ArchWiki](https://wiki.archlinux.org/title/Bash/Prompt_customization) and its linked additional articles are a good place to start.
+3. Now that we know where we are, what about if we want to move around? As you may remember from lesson 0, you can change your working directory using `cd`.
+ - By default, `cd` and most other commands assume that you're providing a "relative path", meaning that it expects to be able to find where you're trying to go, relative to your current working directory. You can instead provide an absolute path by typing something that starts with a `/` if you want it to start at the very top of the filesystem, the tree of all folders on your computer, or a `~` if you want it to start from your "home" directory. Starting from `~` is often quite useful when jumping around between files that you're actively working on.
+ - In most terminals, if you type in a partial command or path, you can start hitting "Tab" to attempt to autocomplete it. Typically you need to hit it twice to fill something, and it will attempt to match the shortest possible case-sensitive match for what you've typed. If you instead hit "Tab" after putting in a command but before typing a path, it will try to fill in appropriate arguments from your current working directory (E.G. `cd` will attempt to put a directory within your current working directory as an argument.)
+4. Now that we know how to navigate, what if we want to create new directories or files? In a graphical interface, we can just right click to create a folder or file, but that's not an option in a terminal\*. Instead, we have commands like `mkdir` and `touch`. `mkdir` creates a directory at the path you specify as its argument. If you use its `-p` flag, it'll even create any necessary parent directories to reach the final portion of the path. Path components are separated with `/`, E.G. `/path/to/my/awesome/research/`. `touch` on the other hand, creates a file at the specified path, or if that file exists, updates the "access time" of the file. It's mostly useful when you want to mark when a file was last checked in on or as a dry run for an analysis that will actually create files.
+ - Try running the following: `mkdir -p ~/foo/bar/` and `touch ~/foo/bar/baz`. If you then run `cd ~/foo/bar/` and `ls`, you'll see a file called `baz` present.
+ - \*Unless you're using something like [ranger](https://github.com/ranger/ranger), but if you're doing that, you probably aren't reading this.
+5. Great, now we can make directories and files, but what if we want to actually see what's in one? Enter the `head`, `cat`, and `tail` commands. They show you the first portion, all of, or the last portion of a file's contents, respectively. Try running `cat` on the `baz` file that we just created. You'll get back an empty line, because `touch` doesn't actually give a file any contents.
+ - There's also commands like `cut` that can let us pull out a particular column of data from a file and commands like `grep` that can let us search for a particular word or series of words in a file.
+ - Similarly, we can also use commands like `sort` and `comm` to sort and compare the contents of files, respectively.
+6. Now let's actually put something into that file. For now, we'll start by using the `echo` command. It takes anything given to it as an argument and prints it back to the terminal. But we could instead redirect its output into a file to print that information into a file. To do so, try running the following command: `echo "Hello world!" > baz`.
+ - The `>` character in Bash is a special operator, that tells the Bash interpreter to take the output of whatever appears to its left, and send it into whatever file appears to its right. This is a great way to capture the output of commands and write it to a file. By default this will create the file if it doesn't exist, and overwrite its contents if it does exist.
+ - If you instead want to append to a file's contents, you can use something like: `echo "Hi again!" >> baz`. The `>>` operator will still create a file if it doesn't exist, but it will append to the end of the file if it does exist.
+ - If instead you wanted to pass the output of one command into another, you would do something like this `cat baz | sort | uniq > baz_sorted_unique`. The `|` operator takes the output of anything on its left and gives it as input to the thing on its right. Not all programs work nicely when trying to do this, but almost all of the simple tools available with Bash do. You can find documentation for many of these tools [here](https://www.gnu.org/software/bash/manual/). By composing these simple tools together, we can do some quite impressive things.
+
+
+While that covers the absolute basics of getting around a terminal and working with files, Bash is a fully featured programming language, and can be used to program entirely on its own. If you'd like to learn more, I highly recommend [Dave Eddy's Complete Bash Scripting Course](https://course.ysap.sh/) as a resource, since it's a freely available series of Youtube lectures covering Bash and all of the wonderful things you can do with it.
+
+---
