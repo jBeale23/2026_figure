@@ -17,3 +17,6 @@ This repository hosts the lesson notes and exercises for the 2026 Fried Lab FIGU
 
 
 [Lesson 5: An Introduction to LiP-MS Analysis](lesson_5/intro_to_lipms_analysis.md)
+
+
+[Lesson 6: An Introduction to Python and Bash](lesson_6/intro_to_python_and_bash.md)
